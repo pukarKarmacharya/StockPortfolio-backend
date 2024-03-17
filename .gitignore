@@ -1,0 +1,16 @@
+# IDE Related
+.idea/*
+.vscode/*
+.fleet/
+
+# Environment Related
+.venv/
+venv/
+
+# Exceptions
+!.vscode/launch.json
+
+# Misc
+.DS_Store
+**/__pycache__/
+.ruff_cache/

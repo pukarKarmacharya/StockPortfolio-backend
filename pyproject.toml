@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "stockportfolio-backend"
+version = "0.1.0"
+description = "Stock Portfolio predicting Stop Loss"
+authors = ["Pukar Karmacharya"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+uvicorn = {extras = ["standard"], version = "^0.27.1"}
+fastapi = {extras = ["all"], version = "^0.110.0"}
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.27"}
+asyncpg = "^0.29.0"
+alembic = "^1.13.1"
+wireup = "^0.7.0"
+pyaml-env = "^1.2.1"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.2.0"
+ruff = "^0.2.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.extend-per-file-ignores]
+"__init__.py" = ["E402"]
+"*_model.py" = ["F821"]
