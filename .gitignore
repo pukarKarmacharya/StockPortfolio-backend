@@ -14,3 +14,12 @@ venv/
 .DS_Store
 **/__pycache__/
 .ruff_cache/
+
+# Local
+test.py
+
+# Media
+media/
+
+# Configs
+configs/local.yaml
