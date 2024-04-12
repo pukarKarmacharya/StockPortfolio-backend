@@ -1,7 +1,7 @@
 from typing import ClassVar, TypeVar
+
 from pydantic import BaseModel
 from wireup import container
-
 
 Model = TypeVar("Model", bound="BaseModel")
 
@@ -18,6 +18,13 @@ class ConfigModel(BaseModel):
         else:
             params = container.params.get(cls.__key__)
         return cls.model_validate(params)
+
+
+class AppConfig(ConfigModel):
+    __key__ = "application"
+
+    app_name: str
+    app_version: str
 
 
 class DatabaseConfig(ConfigModel):

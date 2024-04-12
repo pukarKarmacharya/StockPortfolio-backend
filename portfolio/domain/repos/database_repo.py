@@ -1,6 +1,6 @@
 from abc import abstractmethod
 
-from portfolio.core.repo import DbRepo
+from portfolio.core.db_repo import DbRepo
 
 
 class DatabaseRepo(DbRepo):

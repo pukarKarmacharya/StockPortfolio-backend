@@ -1,21 +1,23 @@
-from fastapi import FastAPI
 import uvicorn
-from portfolio.routers.arch_router import ArchRouter
-from portfolio.routers.database_router import DatabaseRouter
-from portfolio import controllers, usecases, repos, routers
-from portfolio.domain import repos as repo_interfaces
+from fastapi import FastAPI
+
+from portfolio import controllers, usecases
+from portfolio.api import v1
+from portfolio.api.v1 import routers_v1
 from portfolio.core.injector import Injector, Registrant
+from portfolio.domain import repos as repo_interfaces
+from portfolio.infra import repos
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Architecture", debug=True)
+    app = FastAPI(title="Stock Portfolio API", debug=True)
 
-    app.include_router(ArchRouter)
-    app.include_router(DatabaseRouter)
+    for route in routers_v1:
+        app.include_router(route, prefix="/v1")
 
     Injector.init(
         app,
-        modules=[routers],
+        modules=[v1],
         interfaces=[
             Registrant(repo_interfaces, "*Repo"),
         ],

@@ -1,12 +1,13 @@
 from types import ModuleType
 from typing import Any, Generator
+
+import yaml
 from fastapi import FastAPI
 from fastapi.routing import APIRoute
-from wireup.import_util import _find_classes_in_module
-from wireup import ServiceLifetime, container, warmup_container
-from wireup.integration.util import is_view_using_container
 from pyaml_env import parse_config
-import yaml
+from wireup import ServiceLifetime, container, warmup_container
+from wireup.import_util import _find_classes_in_module
+from wireup.integration.util import is_view_using_container
 
 
 class Registrant:
@@ -67,9 +68,9 @@ class Injector:
             if isinstance(route, APIRoute) and self._has_dependent_container(route):
                 route.dependant.call = container.autowire(route.dependant.call)
 
+        print("Container initialized")
+
     def _has_dependent_container(self, route: APIRoute) -> bool:
         callable_dependent = route.dependant.call
 
-        return callable_dependent and is_view_using_container(
-            container, callable_dependent
-        )
+        return callable_dependent and is_view_using_container(container, callable_dependent)

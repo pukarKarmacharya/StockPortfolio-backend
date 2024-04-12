@@ -1,0 +1,30 @@
+from abc import abstractmethod
+
+from portfolio.core.db_repo import DbRepo
+
+
+class AuthRepo(DbRepo):
+    @abstractmethod
+    async def register(
+        self,
+        username: str,
+        email: str | None,
+        phone: str,
+        first_name: str,
+        last_name: str,
+        hashed_password: str,
+    ) -> None:
+        """
+        Register a user with the provided details and hashed password.
+
+        Args:
+            username (str): The unique username for the user.
+            email (str | None): The optional email address for the user.
+            phone (str): The unique phone number for the user.
+            first_name (str): The first name of the user.
+            last_name (str): The last name of the user.
+            hashed_password (str): The securely hashed password for the user.
+
+        Returns:
+            UserEntity: The registered user's entity.
+        """
