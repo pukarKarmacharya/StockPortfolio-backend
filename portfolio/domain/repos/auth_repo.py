@@ -1,6 +1,7 @@
 from abc import abstractmethod
 
 from portfolio.core.db_repo import DbRepo
+from portfolio.domain.entities.user_entity import LoginEntity
 
 
 class AuthRepo(DbRepo):
@@ -27,4 +28,16 @@ class AuthRepo(DbRepo):
 
         Returns:
             UserEntity: The registered user's entity.
+        """
+
+    @abstractmethod
+    async def get_by_username(self, username: str) -> LoginEntity:
+        """
+        Retrieve a user's login information by their username.
+
+        Args:
+            username (str): The username of the user to retrieve.
+
+        Returns:
+            LoginEntity: The login information of the user.
         """

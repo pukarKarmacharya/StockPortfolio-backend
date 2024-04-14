@@ -4,7 +4,9 @@ from fastapi import APIRouter
 from wireup import Wire
 
 from portfolio.api.schemas.auth_schemas import (
+    LoginSchema,
     SuccessSchema,
+    TokenSchema,
     UserRegistrationSchema,
 )
 from portfolio.controllers.auth_controller import AuthController
@@ -21,10 +23,12 @@ async def register(
     user_input: UserRegistrationSchema,
     auth_controller: Annotated[AuthController, Wire()],
 ) -> APIResponse[SuccessSchema]:
-    """
-    Register a new user.
-
-    This endpoint allows users to register with the system. After successful registration, an OTP (One-Time Password)
-    will be sent to the user's provided email address for verification.
-    """
     return await auth_controller.register(user_input)
+
+
+@AuthRouter.post("/login")
+async def login(
+    login_input: LoginSchema,
+    auth_controller: Annotated[AuthController, Wire()],
+) -> APIResponse[TokenSchema]:
+    return await auth_controller.login(login_input)
