@@ -1,6 +1,11 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy.orm import Mapped, mapped_column
 
 from portfolio.infra.models.db_model import DbModel
+
+if TYPE_CHECKING:
+    pass
 
 
 class UserDbModel(DbModel):
@@ -16,5 +21,6 @@ class UserDbModel(DbModel):
 
     is_verified: Mapped[bool] = mapped_column(default=False, server_default="f")
 
-    def __repr__(self) -> str:
-        return f"<UserDbModel id={self.id} username={self.username}>"
+    # portfolios: Mapped[list["PortfolioDbModel"]] = relationship(
+    #     secondary=UserPortfolioDbModel.__table__, back_populates="users"
+    # )

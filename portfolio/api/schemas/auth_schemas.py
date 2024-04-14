@@ -25,7 +25,7 @@ class UserRegistrationSchema(Schema):
     phone: Phone = Field(..., description="User's phone number.")
     first_name: TitledString = Field(..., description="User's first name")
     last_name: TitledString = Field(..., description="User's last name")
-    password: HashedPassword = Field(
+    password: str = Field(
         min_length=8,
         description=(
             "User's password must be at least 8 characters long and include: "
@@ -36,9 +36,6 @@ class UserRegistrationSchema(Schema):
 
 
 class LoginSchema(Schema):
-    property_id: str | None = Field(
-        description="The unique organization's property identifier (Optional).",
-    )
     username: str = Field(..., description="User's username (required).")
     password: SecretStr = Field(
         description=(
@@ -56,7 +53,6 @@ class TokenSchema(Schema):
 
 class JWTPayload(HTTPAuthorizationCredentials):
     user_id: UUID
-    property_id: str | None = None
 
 
 class RefreshTokenSchema(Schema):

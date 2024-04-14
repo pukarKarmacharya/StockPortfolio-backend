@@ -1,5 +1,6 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
+from uuid import UUID
 
 import jwt
 from fastapi import Request, status
@@ -12,8 +13,26 @@ from portfolio.core.exceptions.api_exception import api_exception
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 90
 REFRESH_TOKEN_EXPIRE_MINUTES = 60 * 24 * 90
 ALGORITHM = "HS256"
-JWT_SECRET_KEY = ""
-JWT_REFRESH_SECRET_KEY = ""
+JWT_SECRET_KEY = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
+JWT_REFRESH_SECRET_KEY = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
+
+
+def create_access_token(user_id: UUID, expires_delta: int | None = None) -> str:
+    expires = datetime.utcnow() + timedelta(minutes=expires_delta if expires_delta else ACCESS_TOKEN_EXPIRE_MINUTES)
+
+    to_encode = {"exp": expires, "user_id": str(user_id)}
+
+    encoded_jwt = jwt.encode(to_encode, JWT_SECRET_KEY, algorithm=ALGORITHM)  # type: ignore
+    return encoded_jwt
+
+
+def create_refresh_token(user_id: UUID, expires_delta: int | None = None) -> str:
+    expires = datetime.utcnow() + timedelta(minutes=expires_delta if expires_delta else REFRESH_TOKEN_EXPIRE_MINUTES)
+
+    to_encode = {"exp": expires, "user_id": str(user_id)}
+
+    encoded_jwt = jwt.encode(to_encode, JWT_REFRESH_SECRET_KEY, ALGORITHM)  # type: ignore
+    return encoded_jwt
 
 
 def decode_access_jwt(jwtoken: str) -> Any:  # noqa: ANN401
