@@ -1,11 +1,14 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from portfolio.infra.models.db_model import DbModel
+from portfolio.infra.models.portfolio_user_model import UserPortfolioDbModel
+from portfolio.infra.models.question_user_model import UserQuestionDbModel
 
 if TYPE_CHECKING:
-    pass
+    from portfolio.infra.models.portfolio_model import PortfolioDbModel
+    from portfolio.infra.models.question_model import QuestionDbModel
 
 
 class UserDbModel(DbModel):
@@ -21,6 +24,10 @@ class UserDbModel(DbModel):
 
     is_verified: Mapped[bool] = mapped_column(default=False, server_default="f")
 
-    # portfolios: Mapped[list["PortfolioDbModel"]] = relationship(
-    #     secondary=UserPortfolioDbModel.__table__, back_populates="users"
-    # )
+    portfolios: Mapped[list["PortfolioDbModel"]] = relationship(
+        secondary=UserPortfolioDbModel.__table__, back_populates="users"
+    )
+
+    questions: Mapped[list["QuestionDbModel"]] = relationship(
+        secondary=UserQuestionDbModel.__table__, back_populates="users"
+    )

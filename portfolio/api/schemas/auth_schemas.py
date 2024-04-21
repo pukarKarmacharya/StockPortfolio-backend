@@ -25,7 +25,7 @@ class UserRegistrationSchema(Schema):
     phone: Phone = Field(..., description="User's phone number.")
     first_name: TitledString = Field(..., description="User's first name")
     last_name: TitledString = Field(..., description="User's last name")
-    password: str = Field(
+    password: HashedPassword = Field(
         min_length=8,
         description=(
             "User's password must be at least 8 characters long and include: "

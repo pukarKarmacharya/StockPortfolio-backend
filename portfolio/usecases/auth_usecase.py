@@ -1,6 +1,10 @@
+from fastapi import status
+
 from portfolio.api.schemas.auth_schemas import LoginSchema, UserRegistrationSchema
+from portfolio.core.exceptions.api_exception import api_exception
 from portfolio.domain.entities.user_entity import TokenEntity
 from portfolio.domain.repos.auth_repo import AuthRepo
+from portfolio.util.crypt import verify_password
 from portfolio.util.jwt import create_access_token, create_refresh_token
 
 
@@ -23,6 +27,18 @@ class AuthUsecase:
 
     async def login(self, login_input: LoginSchema) -> TokenEntity:
         user = await self.auth_repo.get_by_username(login_input.username)
+
+        if not user:
+            raise api_exception(
+                f"User with username ({login_input.username}) not found.",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
+
+        if not verify_password(login_input.password.get_secret_value(), user.password):
+            raise api_exception(
+                "The password is incorrect.",
+                status_code=status.HTTP_401_UNAUTHORIZED,
+            )
         return TokenEntity(
             access_token=create_access_token(user.id),
             refresh_token=create_refresh_token(user.id),
