@@ -1,0 +1,16 @@
+from uuid import UUID
+
+from pydantic import Field
+
+from portfolio.core.schema import Schema
+
+
+class CreateQuestionSchema(Schema):
+    question: str = Field(..., description="")
+    risk_factor: int = Field(..., description="")
+
+
+class questionSchema(Schema):
+    id: UUID
+    question: str = Field(..., description="")
+    risk_factor: int = Field(..., description="")
