@@ -1,7 +1,8 @@
 from abc import abstractmethod
+from uuid import UUID
 
 from portfolio.core.db_repo import DbRepo
-from portfolio.domain.entities.user_entity import LoginEntity
+from portfolio.domain.entities.user_entity import LoginEntity, UserEntity
 
 
 class AuthRepo(DbRepo):
@@ -40,4 +41,16 @@ class AuthRepo(DbRepo):
 
         Returns:
             LoginEntity: The login information of the user.
+        """
+
+    @abstractmethod
+    async def get_by_id(self, user_id: UUID) -> UserEntity:
+        """
+        Retrieve a user's entity by their unique identifier.
+
+        Args:
+            user_id (str): The unique user identifier.
+
+        Returns:
+            UserEntity: The entity of the user.
         """

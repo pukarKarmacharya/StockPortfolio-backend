@@ -1,8 +1,10 @@
+from uuid import UUID
+
 from fastapi import status
 
 from portfolio.api.schemas.auth_schemas import LoginSchema, UserRegistrationSchema
 from portfolio.core.exceptions.api_exception import api_exception
-from portfolio.domain.entities.user_entity import TokenEntity
+from portfolio.domain.entities.user_entity import TokenEntity, UserEntity
 from portfolio.domain.repos.auth_repo import AuthRepo
 from portfolio.util.crypt import verify_password
 from portfolio.util.jwt import create_access_token, create_refresh_token
@@ -43,3 +45,6 @@ class AuthUsecase:
             access_token=create_access_token(user.id),
             refresh_token=create_refresh_token(user.id),
         )
+
+    async def get_my_detail(self, user_id: UUID) -> UserEntity:
+        return await self.auth_repo.get_by_id(user_id)

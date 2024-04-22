@@ -1,7 +1,6 @@
 from uuid import UUID
 
 from portfolio.core.entity import Entity
-from portfolio.core.enums.gender import Gender
 
 
 class UserEntity(Entity):
@@ -9,7 +8,6 @@ class UserEntity(Entity):
     username: str
     email: str | None
     phone: str
-    gender: Gender | None
     first_name: str
     last_name: str
 
