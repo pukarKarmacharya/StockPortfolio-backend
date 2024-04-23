@@ -5,10 +5,12 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from portfolio.infra.models.db_model import DbModel
 from portfolio.infra.models.portfolio_user_model import UserPortfolioDbModel
 from portfolio.infra.models.question_user_model import UserQuestionDbModel
+from portfolio.infra.models.watchlist_user_model import UserWatchlistDbModel
 
 if TYPE_CHECKING:
     from portfolio.infra.models.portfolio_model import PortfolioDbModel
     from portfolio.infra.models.question_model import QuestionDbModel
+    from portfolio.infra.models.watchlist_model import WatchlistDbModel
 
 
 class UserDbModel(DbModel):
@@ -30,4 +32,8 @@ class UserDbModel(DbModel):
 
     questions: Mapped[list["QuestionDbModel"]] = relationship(
         secondary=UserQuestionDbModel.__table__, back_populates="users"
+    )
+
+    watchlists: Mapped[list["WatchlistDbModel"]] = relationship(
+        secondary=UserWatchlistDbModel.__table__, back_populates="users"
     )

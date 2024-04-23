@@ -10,7 +10,11 @@ class CreateQuestionSchema(Schema):
     risk_factor: int = Field(..., description="")
 
 
-class questionSchema(Schema):
+class QuestionSchema(Schema):
     id: UUID
-    question: str = Field(..., description="")
-    risk_factor: int = Field(..., description="")
+    question: str
+    risk_factor: int
+
+
+class QuestionListSchema(Schema):
+    data: list[QuestionSchema]
