@@ -16,6 +16,8 @@ from portfolio.domain.entities.stock_entity import (
     SoldListEntity,
     StockEntity,
     StockListEntity,
+    StoplossEntity,
+    StoplossListEntity,
 )
 from portfolio.domain.repos.stock_repo import StockRepo
 from portfolio.infra.models.buy_model import BuyDbModel
@@ -138,11 +140,16 @@ class DbStockRepo(StockRepo):
     async def set_stoploss(
         self,
         user_id: UUID,
-        stop_loss: float,
+        risk_reward: float,
         stock_id: UUID,
         portfolio_id: UUID,
     ) -> None:
         async with self.session() as session:
+            # model = joblib.load("portfolio/util/stoploss.pkl")
+            # prediction = model.predict([values])
+            # value = prediction[0][0]
+            value = 1430
+            stop_loss = value - ((risk_reward / 100) * value)
             stock = StopLossDbModel(
                 stoploss=stop_loss,
                 stock_id=stock_id,
@@ -309,4 +316,24 @@ class DbStockRepo(StockRepo):
                     )
                     for bought in result_bought3
                 ]
+            )
+
+    @override
+    async def get_stoploss(
+        self,
+        user_id: UUID,
+        portfolio_id: UUID,
+    ) -> StoplossListEntity:
+        async with self.session() as session:
+            query = (
+                select(StopLossDbModel)
+                .join(StopLossDbModel.stock)
+                .join(StopLossDbModel.portfolio)
+                .options(contains_eager(StopLossDbModel.stock), contains_eager(StopLossDbModel.portfolio))
+                .filter(UserDbModel.id == user_id)
+                .filter(PortfolioDbModel.id == portfolio_id)
+            )
+            result = await session.scalars(query)
+            return StoplossListEntity(
+                data=[StoplossEntity.model_validate(stoploss, from_attributes=True) for stoploss in result]
             )

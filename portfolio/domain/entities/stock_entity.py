@@ -65,3 +65,13 @@ class BalanceEntity(Entity):
 
 class BalanceListEntity(Entity):
     data: list[BalanceEntity]
+
+
+class StoplossEntity(Entity):
+    id: UUID
+    stoploss: float
+    stock: StockEntity
+
+
+class StoplossListEntity(Entity):
+    data: list[StoplossEntity]

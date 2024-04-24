@@ -5,7 +5,13 @@ from uuid import UUID
 from portfolio.core.db_repo import DbRepo
 from portfolio.core.enums.buy_type import BuyType
 from portfolio.core.enums.capital_gain_tax import CapitalGain
-from portfolio.domain.entities.stock_entity import BalanceListEntity, BoughtListEntity, SoldListEntity, StockListEntity
+from portfolio.domain.entities.stock_entity import (
+    BalanceListEntity,
+    BoughtListEntity,
+    SoldListEntity,
+    StockListEntity,
+    StoplossListEntity,
+)
 
 
 class StockRepo(DbRepo):
@@ -86,12 +92,12 @@ class StockRepo(DbRepo):
         """
 
     @abstractmethod
-    async def set_stoploss(self, user_id: UUID, stop_loss: float, stock_id: UUID, portfolio_id: UUID) -> None:
+    async def set_stoploss(self, user_id: UUID, risk_reward: float, stock_id: UUID, portfolio_id: UUID) -> None:
         """
         Set stoploss
 
         Args:
-            stop_loss (float): stock stop_loss
+            risk_reward (float): stock risk_reward
             stock_id (UUID): stock id
             portfolio_id (UUID): portfolio id
         """
@@ -137,6 +143,15 @@ class StockRepo(DbRepo):
     async def get_balance_by_portfolio(self, user_id: UUID, portfolio_id: UUID) -> BalanceListEntity:
         """
         Get balance by portfolio
+
+        Args:
+            portfolio_id (UUID): portfolio id
+        """
+
+    @abstractmethod
+    async def get_stoploss(self, user_id: UUID, portfolio_id: UUID) -> StoplossListEntity:
+        """
+        Get stoploss
 
         Args:
             portfolio_id (UUID): portfolio id

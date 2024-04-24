@@ -11,7 +11,13 @@ from portfolio.api.schemas.stock_schemas import (
     TargetStockSchema,
 )
 from portfolio.core.exceptions.api_exception import api_exception
-from portfolio.domain.entities.stock_entity import BalanceListEntity, BoughtListEntity, SoldListEntity, StockListEntity
+from portfolio.domain.entities.stock_entity import (
+    BalanceListEntity,
+    BoughtListEntity,
+    SoldListEntity,
+    StockListEntity,
+    StoplossListEntity,
+)
 from portfolio.domain.repos.stock_repo import StockRepo
 
 
@@ -107,6 +113,16 @@ class StockUsecase:
         except Exception as e:
             raise api_exception(
                 "Unable to get balance due to internal system error.",
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                exception=e,
+            )
+
+    async def get_stoploss(self, payload: JWTPayload, portfolio_id: UUID) -> StoplossListEntity:
+        try:
+            return await self.stock_repo.get_stoploss(payload.user_id, portfolio_id)
+        except Exception as e:
+            raise api_exception(
+                "Unable to get stoploss due to internal system error.",
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 exception=e,
             )

@@ -13,6 +13,7 @@ from portfolio.api.schemas.stock_schemas import (
     SellStockSchema,
     SoldListSchema,
     StockListSchema,
+    StoplossListSchema,
     StopLossStockSchema,
     TargetStockSchema,
 )
@@ -100,6 +101,10 @@ class StockController:
     ) -> APIResponse[SoldListSchema]:
         sold_stocks = await self.stock_usecase.get_sold_stocks_by_portfolio(payload, portfolio_id)
         return api_response(sold_stocks)
+
+    async def get_stoploss(self, payload: JWTPayload, portfolio_id: UUID) -> APIResponse[StoplossListSchema]:
+        stoploss = await self.stock_usecase.get_stoploss(payload, portfolio_id)
+        return api_response(stoploss)
 
     async def get_balance_by_portfolio(self, payload: JWTPayload, portfolio_id: UUID) -> APIResponse[BalanceListSchema]:
         balance = await self.stock_usecase.get_balance_by_portfolio(payload, portfolio_id)

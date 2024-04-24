@@ -13,6 +13,7 @@ from portfolio.api.schemas.stock_schemas import (
     SellStockSchema,
     SoldListSchema,
     StockListSchema,
+    StoplossListSchema,
     StopLossStockSchema,
     TargetStockSchema,
 )
@@ -71,7 +72,7 @@ async def set_target(
 
 
 @StockRouter.post("/stoploss")
-async def set_stoploss(
+async def predict_stoploss(
     input: StopLossStockSchema,
     stock_controller: Annotated[StockController, Wire()],
     payload: JWTPayload = Depends(JWTBearer()),
@@ -110,6 +111,15 @@ async def get_sold_stocks_by_portfolio(
     payload: JWTPayload = Depends(JWTBearer()),
 ) -> APIResponse[SoldListSchema]:
     return await stock_controller.get_sold_stocks_by_portfolio(payload, portfolio_id)
+
+
+@StockRouter.get("/stoploss/{portfolio_id}")
+async def get_stoploss(
+    stock_controller: Annotated[StockController, Wire()],
+    portfolio_id: UUID,
+    payload: JWTPayload = Depends(JWTBearer()),
+) -> APIResponse[StoplossListSchema]:
+    return await stock_controller.get_stoploss(payload, portfolio_id)
 
 
 @StockRouter.get("/balance/{portfolio_id}")

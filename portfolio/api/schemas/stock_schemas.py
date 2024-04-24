@@ -88,9 +88,19 @@ class TargetStockSchema(Schema):
 
 
 class StopLossStockSchema(Schema):
-    stop_loss: float = Field(..., description="Stock stop_loss")
+    risk_reward: float = Field(..., description="Stock stop_loss")
     stock_id: UUID = Field(..., description="Stock id")
     portfolio_id: UUID = Field(..., description="Portfolio id")
+
+
+class StoplossSchema(Schema):
+    id: UUID
+    stoploss: float
+    stock: StockSchema
+
+
+class StoplossListSchema(Schema):
+    data: list[StoplossSchema]
 
 
 class BalanceSchema(Schema):
