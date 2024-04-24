@@ -15,12 +15,15 @@ from portfolio.infra.models.stock_model import StockDbModel
 class BuyDbModel(DbModel):
     __tablename__ = "buys"
 
-    price: Mapped[float] = mapped_column()
+    paid_price: Mapped[float] = mapped_column()
     date: Mapped[datetime] = mapped_column()
     qty: Mapped[int] = mapped_column()
-    sebon: Mapped[float] = mapped_column()
-    broker: Mapped[float] = mapped_column()
+    cost_basis: Mapped[float] = mapped_column()
+    sebon_fee: Mapped[float] = mapped_column()
+    broker_com: Mapped[float] = mapped_column()
     dp_charge: Mapped[float] = mapped_column()
+    total: Mapped[float] = mapped_column()
+    wacc: Mapped[float] = mapped_column()
 
     type: Mapped[enum.Enum] = mapped_column(ENUM(BuyType))
 
